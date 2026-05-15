@@ -14,6 +14,14 @@
   <main class="poster-app" aria-label="Study stimuli controls and charts">
     <section class="control-panel" aria-label="Stimulus configuration">
       <div class="option-grid">
+        <div class="option-group" role="group" aria-label="Visualization Type">
+          <div class="button-stack">
+            <button type="button" class="option-button is-selected" data-group="technique" data-value="ensemble">EP</button>
+            <button type="button" class="option-button" data-group="technique" data-value="ci">CI</button>
+            <button type="button" class="option-button" data-group="technique" data-value="combined">EPCI</button>
+          </div>
+        </div>
+
         <div class="option-group" role="group" aria-label="Interaction Availability">
           <div class="button-stack">
             <button type="button" class="option-button is-selected" data-group="availability" data-value="full">Full Interaction</button>
@@ -40,24 +48,21 @@
     </section>
 
     <section class="plots-grid" aria-label="Configured stimuli">
-      <article class="plot-panel">
-        <h2><span class="plot-title-main">EP</span><span class="plot-title-sub">Ensemble Plot</span></h2>
+      <article class="plot-panel" data-technique="ensemble">
         <div class="chart-shell">
           <svg id="plot-ensemble" class="chart-svg" viewBox="0 0 400 300" role="img" aria-label="Ensemble plot stimulus"></svg>
         </div>
         <div id="controls-ensemble" class="plot-controls" aria-label="Ensemble plot controls"></div>
       </article>
 
-      <article class="plot-panel">
-        <h2><span class="plot-title-main">CI</span><span class="plot-title-sub">Confidence Interval</span></h2>
+      <article class="plot-panel" data-technique="ci" hidden>
         <div class="chart-shell">
           <svg id="plot-ci" class="chart-svg" viewBox="0 0 400 300" role="img" aria-label="Confidence interval stimulus"></svg>
         </div>
         <div id="controls-ci" class="plot-controls" aria-label="Confidence interval controls"></div>
       </article>
 
-      <article class="plot-panel">
-        <h2><span class="plot-title-main">EPCI</span><span class="plot-title-sub">Ensemble Plot with Confidence Interval</span></h2>
+      <article class="plot-panel" data-technique="combined" hidden>
         <div class="chart-shell">
           <svg id="plot-combined" class="chart-svg" viewBox="0 0 400 300" role="img" aria-label="Ensemble plot with confidence interval stimulus"></svg>
         </div>

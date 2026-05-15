@@ -25,6 +25,9 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 body {
@@ -32,8 +35,6 @@ body {
   background: var(--page-bg);
   color: var(--text);
   -webkit-text-size-adjust: 100%;
-  -webkit-touch-callout: none;
-  user-select: none;
   touch-action: manipulation;
 }
 
@@ -47,18 +48,33 @@ button {
   margin: 0 auto;
   padding: 12px;
   display: grid;
-  grid-template-rows: min-content minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.poster-app *,
+.poster-app svg text {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .control-panel {
   background: var(--panel-bg);
+  min-width: 0;
   padding: 0;
+  display: flex;
+  align-items: center;
 }
 
 .option-grid {
   display: grid;
-  gap: 10px;
+  width: 100%;
+  gap: clamp(48px, 8.4vw, 140px);
 }
 
 .button-stack {
@@ -152,7 +168,7 @@ button {
 
 .plots-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   min-height: 0;
 }
@@ -161,33 +177,14 @@ button {
   min-width: 0;
   min-height: 0;
   background: var(--panel-bg);
-  padding: 12px;
+  padding: 0;
   display: grid;
-  grid-template-rows: min-content minmax(0, 1fr) 62px;
-  gap: 8px;
+  grid-template-rows: minmax(0, 1fr) 62px;
+  gap: 12px;
 }
 
-.plot-panel + .plot-panel {
-  border-left: 1px solid var(--border);
-}
-
-.plot-panel h2 {
-  margin: 0;
-  color: #2c3e50;
-  line-height: 1.15;
-  text-align: center;
-  display: grid;
-  gap: 2px;
-}
-
-.plot-title-main {
-  font-size: 28px;
-  line-height: 1;
-}
-
-.plot-title-sub {
-  font-size: 13px;
-  font-weight: 600;
+.plot-panel[hidden] {
+  display: none;
 }
 
 .chart-shell {
@@ -333,19 +330,15 @@ button {
 @media (max-width: 900px) {
   .poster-app {
     padding: 8px;
-    gap: 8px;
+    gap: 14px;
   }
 
   .plot-panel {
-    padding: 8px;
+    padding: 0;
   }
 
   .plots-grid {
     gap: 0;
-  }
-
-  .option-grid {
-    gap: 8px;
   }
 
   .option-button {
@@ -354,19 +347,7 @@ button {
   }
 
   .plot-panel {
-    grid-template-rows: min-content minmax(0, 1fr) 58px;
-  }
-
-  .plot-panel h2 {
-    padding-bottom: 6px;
-  }
-
-  .plot-title-main {
-    font-size: 24px;
-  }
-
-  .plot-title-sub {
-    font-size: 11px;
+    grid-template-rows: minmax(0, 1fr) 58px;
   }
 
   .plot-toggle {

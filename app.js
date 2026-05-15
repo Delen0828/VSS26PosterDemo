@@ -40,6 +40,7 @@
   };
 
   const appState = {
+    technique: "ensemble",
     availability: "full",
     affordance: "hover",
     complexity: "one"
@@ -95,6 +96,30 @@
     }, { passive: false });
 
     document.addEventListener("dblclick", (event) => event.preventDefault(), { passive: false });
+  }
+
+  function preventAppSelection() {
+    const app = document.querySelector(".poster-app");
+    if (!app) return;
+
+    ["contextmenu", "selectstart", "dragstart"].forEach((eventName) => {
+      app.addEventListener(eventName, (event) => event.preventDefault(), { passive: false });
+    });
+
+    document.addEventListener("selectionchange", () => {
+      const selection = window.getSelection();
+      if (!selection || selection.rangeCount === 0) return;
+
+      const anchorNode = selection.anchorNode;
+      const focusNode = selection.focusNode;
+      const isAppSelection = [anchorNode, focusNode].some((node) => (
+        node && app.contains(node.nodeType === Node.ELEMENT_NODE ? node : node.parentNode)
+      ));
+
+      if (isAppSelection) {
+        selection.removeAllRanges();
+      }
+    });
   }
 
   class DataProcessor {
@@ -341,6 +366,7 @@
       this.spec = spec;
       this.processedData = processedData;
       this.svg = d3.select(`#${spec.svgId}`);
+      this.panel = this.svg.node().closest(".plot-panel");
       this.controlsElement = document.getElementById(spec.controlsId);
       this.detailTargets = this.createEmptyTargets();
       this.hoverZones = {};
@@ -786,7 +812,16 @@
   }
 
   function renderAllPlots() {
-    plots.forEach((plot) => plot.render(appState));
+    plots.forEach((plot) => {
+      const isActive = plot.spec.technique === appState.technique;
+      plot.panel.hidden = !isActive;
+
+      if (isActive) {
+        plot.render(appState);
+      } else {
+        plot.cleanup();
+      }
+    });
   }
 
   function initializeOptionControls() {
@@ -806,6 +841,7 @@
 
   async function initialize() {
     preventViewportGestures();
+    preventAppSelection();
     initializeOptionControls();
 
     const response = await fetch(DATA_URL);
